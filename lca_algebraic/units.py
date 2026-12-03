@@ -11,6 +11,9 @@ from lca_algebraic.settings import Settings
 
 NEW_UNITS = {"person", "old_unit"}  # Used with 'old_amount'
 
+# a special unit that lca_algebraic consider compatible with any other units
+NEW_UNITS |= {"any"}
+
 CORE_ALIASES = {
     "ratio": "count",
     "fraction": "count",
