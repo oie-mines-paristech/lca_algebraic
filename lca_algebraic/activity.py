@@ -293,6 +293,16 @@ class ActivityExtended(Activity):
 
         act_unit = parse_db_unit(self["unit"])
 
+        # If the activity unit is "any" ignore convertion
+        if act_unit == u.any:
+            warn(f"The activity {self['name']} has the unit 'any': ignoring unit conversion")
+            return amount.magnitude
+
+        # If the exchange unit is "any" ignore convertion
+        if exchange_unit == u.any:
+            warn("The exchange has the unit 'any': ignoring unit conversion")
+            return amount.magnitude
+
         if self.isSwitch() and (exchange_unit != act_unit):
             raise Exception(f"Units should be the same in a switch activity {exchange_unit} != {act_unit}")
 
