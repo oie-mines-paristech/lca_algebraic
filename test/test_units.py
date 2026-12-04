@@ -282,3 +282,21 @@ def test_min_max_with_units():
 
     with pytest.raises(Exception):
         emax = Max(p0, p1, p3)
+
+def test_any_units():
+        act_any = newActivity(USER_DB, "act_any", "any", exchanges={})
+
+        act1 = newActivity(USER_DB, "act1", "kg", exchanges={})
+
+        act1.addExchanges({
+            act_any: 1.0 | u.kg,
+        })
+
+        act1.addExchanges({
+            act_any: 1.0 * u.m,
+        })
+
+        act1.addExchanges({
+            act_any: 1.0 * u.any,
+        })
+
